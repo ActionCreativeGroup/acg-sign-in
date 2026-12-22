@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>ACG sales hub sign-in</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f4f6;color:#17202a;font:16px/1.5 system-ui,sans-serif}
+main{box-sizing:border-box;width:min(92vw,410px);background:#fff;border-radius:12px;padding:32px;box-shadow:0 2px 16px #0001}
+h1{font-size:22px;margin:0 0 8px}p{margin:0 0 16px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{box-sizing:border-box;width:100%;padding:11px;font:inherit;border:1px solid #8a94a0;border-radius:8px;margin-bottom:14px}
+button{width:100%;padding:12px;font:inherit;font-weight:600;border-radius:8px;border:1px solid #17202a;background:#17202a;color:#fff;cursor:pointer;margin-bottom:10px}
+button.alt{background:#fff;color:#17202a}button:disabled{opacity:.55;cursor:wait}
+#msg{color:#a61b1b;min-height:1.5em;margin:6px 0 0}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>ACG sales hub</h1>
+  <section id="loading"><p>Checking your sign-in…</p></section>
+  <section id="signin" hidden>
+    <p>Sign in with your work email to connect Claude.</p>
+    <button id="microsoft" hidden>Sign in with Microsoft</button>
+    <form id="emailForm" hidden>
+      <label for="email">Work email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <button>Email me a code</button>
+    </form>
+    <form id="codeForm" hidden>
+      <label for="code">Code from the email</label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required>
+      <button>Sign in</button>
+    </form>
+  </section>
+  <section id="consent" hidden>
+    <p>Signed in as <strong id="who"></strong>.</p>
+    <p><strong id="client"></strong> will be able to look up clients, sales, margin and quotes for you. It can't change anything.</p>
+    <button id="allow">Allow</button>
+    <button id="deny" class="alt">Don't allow</button>
+    <button id="switch" class="alt">Use a different email</button>
+  </section>
+  <p id="msg" role="alert"></p>
+</main>
+<script src="supabase-2.121.0.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
